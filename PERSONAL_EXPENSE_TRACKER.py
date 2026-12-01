@@ -55,6 +55,21 @@ def total_expenses():
         full_expenses += int(expenses)
     print(f"Total expenses: ₱{full_expenses}")
 
+def delete_expenses():
+
+    for i, record in enumerate(all_records, 1):
+       print(f"{i}. {record}")
+
+    while True:
+        number = all_records
+        choice = input("Choose an option: ")
+        if choice == number:
+            del number
+            print("Record Deleted")
+
+        return delete_expenses()
+
+
 
 def main():
 
@@ -65,7 +80,8 @@ def main():
         print("1. Add Expense")
         print("2. View All Expenses")
         print("3. View Total Spending")
-        print("4. Exit")
+        print("4. Delete Expenses")
+        print("5. Exit")
         print()
 
         choice = input("Choose an option: ")
@@ -78,11 +94,13 @@ def main():
         elif choice == "3":
             total_expenses()
         elif choice == "4":
+            delete_expenses()
+        elif choice == "5":
             print("Thank you for your time!")
             break
         else:
             print()
-            print("Invalid option! Choose between 1 to 4")
+            print("Invalid option! Choose between 1 to 5")
 
 
 main()
