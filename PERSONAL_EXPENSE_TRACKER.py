@@ -58,18 +58,12 @@ def total_expenses():
 def delete_expenses():
 
     for i, record in enumerate(all_records, 1):
-       print(f"{i}. {record}")
+        print(f"{i}. {record}")
 
-    while True:
-        number = all_records
-        choice = input("Choose an option: ")
-        if choice == number:
-            del number
-            print("Record Deleted")
-
-        return delete_expenses()
-
-
+    print()
+    i = int(input("Pick which number to delete: "))
+    del all_records[i - 1]
+    print("Deleted successfully!")
 
 def main():
 
