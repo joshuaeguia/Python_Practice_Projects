@@ -1,5 +1,7 @@
 all_records = []
 all_expenses = []
+cancelled_expenses = []
+categories = {}
 
 def add_expense():
 
@@ -40,9 +42,28 @@ def expense_history():
 
     print("==== EXPENSE HISTORY ====")
     print()
-
+    category_list = {}
+    all = []
     for i, record in enumerate(all_records, 1):
         print(f"{i}. {record}")
+
+        category = record.split()[2]
+        category_price = int(record.partition("- ₱")[2])
+
+        category_list[category] = category_price
+    for key, value in category_list.items():
+        print(f"{key}: {value}")
+        to_list = category_list.get(sum(key))
+        all.append(to_list)
+    print(all)
+
+
+        #category_counts = {category: category_price}
+
+        #if len(category_counts.keys()) > 1:
+        #    print(f"{category_counts.keys()}: {sum(category_counts.values())}")
+        #else:
+        #    print(category_counts)
 
 
 def total_expenses():
@@ -53,7 +74,9 @@ def total_expenses():
     full_expenses = 0
     for expenses in all_expenses:
         full_expenses += int(expenses)
-    print(f"Total expenses: ₱{full_expenses}")
+
+    cancelled = sum(cancelled_expenses)
+    print(f"Total expenses: ₱{full_expenses - cancelled}")
 
 def delete_expenses():
 
@@ -62,8 +85,14 @@ def delete_expenses():
 
     print()
     i = int(input("Pick which number to delete: "))
+    string = all_records[i - 1]
+    substring = "- ₱"
+    result = string.partition(substring)[2]
+    cancelled_expenses.append(int(result))
+
     del all_records[i - 1]
     print("Deleted successfully!")
+    print()
 
 def main():
 
