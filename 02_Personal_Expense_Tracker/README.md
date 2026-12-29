@@ -1,17 +1,24 @@
-Projects
-
-1. Number Guessing Game
-
-A simple game where the player guesses a randomly generated number.
-
-Concepts: Loops, conditionals, variables, and user input.
-
-2. Personal Expense Tracker
+# Personal Expense Tracker
 
 A menu-driven application that records, categorizes, and calculates personal expenses.
 
-Concepts: Functions, lists, dictionaries, loops, and exception handling.
+## Features
+- Has a main menu wherein you can add, view, or delete your expenses.
+- Add your personal expenses in the form of "Expense Description" - "Category" - "Amount" (Example: Lunch - Food - 100).
+- View your expense history and total expenses.
+- An option to delete your expenses.
 
-Purpose
+## Python Concepts Used
+- Functions 
+- Lists 
+- Dictionaries 
+- Loops
+- Exception handling
 
-This repository documents my progress as I learn Python and gradually work on more challenging projects.
+## How to Run
+
+Run `personal_expense_tracker.py` using Python.
+
+## Purpose
+
+This is my second Python practice project, created to strengthen my understanding of programming fundamentals.
